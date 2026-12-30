@@ -1,0 +1,109 @@
+#include <MIDIUSB.h>
+int sensor0, sensor1, sensor2, sensor3, sensor4, sensor5; 
+int prevsensor0, prevsensor1, prevsensor2, prevsensor3, prevsensor4, prevsensor5;
+
+void noteOn(byte channel, byte pitch, byte velocity) {
+  midiEventPacket_t event = {0x09, 0x90 | channel, pitch, velocity};
+  MidiUSB.sendMIDI(event);
+  MidiUSB.flush();
+}
+
+void noteOff(byte channel, byte pitch, byte velocity) {
+  midiEventPacket_t event = {0x08, 0x80 | channel, pitch, velocity};
+  MidiUSB.sendMIDI(event);
+  MidiUSB.flush();
+}
+
+void setup() {
+  prevsensor0 = analogRead(A0);
+  Serial.println(sensor0);
+  prevsensor1 = analogRead(A1);
+  prevsensor2 = analogRead(A2);
+  prevsensor3 = analogRead(A3);
+  prevsensor4 = analogRead(A4);
+  prevsensor5 = analogRead(A5);
+  Serial.begin(9600);
+}
+
+void loop() {
+  sensor0 = analogRead(A0);
+  sensor1 = analogRead(A1);
+  sensor2 = analogRead(A2);
+  sensor3 = analogRead(A3);
+  sensor4 = analogRead(A4);
+  sensor5 = analogRead(A5);
+
+   // A0 - note 32
+  if ((sensor0 <= 300) && (prevsensor0 > 300)){
+    noteOn(1, 32, 127);
+    Serial.println("A0 note on");
+    prevsensor0 = sensor0;
+  }
+  if ((sensor0 > 300) && (prevsensor0 <= 300)){ 
+    noteOff(1, 32, 0);
+    Serial.println("A0 note off");
+    prevsensor0 = sensor0; 
+    Serial.println(prevsensor0);
+
+  }
+
+  // // A1 - note 28
+  // if ((sensor1 >= 1000) && (prevsensor1 <= 1000)){
+  //   noteOn(1, 28, 127);
+  //   Serial.println("A1 note on");
+  //   prevsensor1 = sensor1;
+  // }
+  // if ((sensor1 <= 1000) && (prevsensor1 >= 1000)){  //BROKEN 
+  //   noteOff(1, 28, 0);
+  //   Serial.println("A1 note off");
+  //   prevsensor1 = sensor1; 
+  // }
+
+  // A2 - note 27
+  if ((sensor2 >= 1000) && (prevsensor2 <= 1000)){
+    noteOn(1, 27, 127);
+    Serial.println("A2 note on");
+    prevsensor2 = sensor2;
+  }
+  if ((sensor2 <= 1000) && (prevsensor2 >= 1000)){ 
+    noteOff(1, 27, 0);
+    Serial.println("A2 note off");
+    prevsensor2 = sensor2; 
+  }
+
+  // A3 - note 29
+  if ((sensor3 >= 1000) && (prevsensor3 <= 1000)){
+    noteOn(1, 29, 127);
+    Serial.println("A3 note on");
+    prevsensor3 = sensor3;
+  }
+  if ((sensor3 <= 1000) && (prevsensor3 >= 1000)){ 
+    noteOff(1, 29, 0);
+    Serial.println("A3 note off");
+    prevsensor3 = sensor3; 
+  }
+
+  // A4 - note 30
+  if ((sensor4 >= 1000) && (prevsensor4 <= 1000)){
+    noteOn(1, 30, 127);
+    Serial.println("A4 note on");
+    prevsensor4 = sensor4;
+  }
+  if ((sensor4 <= 1000) && (prevsensor4 >= 1000)){ 
+    noteOff(1, 30, 0);
+    Serial.println("A4 note off");
+    prevsensor4 = sensor4; 
+  }
+
+  // A5 - note 31
+  if ((sensor5 >= 1000) && (prevsensor5 <= 1000)){
+    noteOn(1, 31, 127);
+    Serial.println("A5 note on");
+    prevsensor5 = sensor5;
+  }
+  if ((sensor5 <= 1000) && (prevsensor5 >= 1000)){ 
+    noteOff(1, 31, 0);
+    Serial.println("A5 note off");
+    prevsensor5 = sensor5; 
+  }
+}

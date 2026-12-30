@@ -1,0 +1,274 @@
+#include <MIDIUSB.h>
+
+const int S0 = A2;
+const int S1 = A3;
+const int S2 = A4;
+const int S3 = A5;
+const int EN = 2;
+
+int r11;
+bool on11;
+
+int r12;
+bool on12;
+
+int r10;
+bool on10;
+
+int r9;
+bool on9;
+
+int r15;
+bool on15;
+
+int r6;
+bool on6;
+
+int r8;
+bool on8;
+
+int r4;
+bool on4;
+
+int r5;
+bool on5;
+
+int r7;
+bool on7;
+
+int r13;
+bool on13;
+
+int r14;
+bool on14;
+
+void noteOn(byte channel, byte pitch, byte velocity) {
+  midiEventPacket_t event = {0x09, 0x90 | channel, pitch, velocity};
+  MidiUSB.sendMIDI(event);
+  MidiUSB.flush();
+}
+
+void noteOff(byte channel, byte pitch, byte velocity) {
+  midiEventPacket_t event = {0x08, 0x80 | channel, pitch, velocity};
+  MidiUSB.sendMIDI(event);
+  MidiUSB.flush();
+}
+
+void setChannel(int ch) {
+  digitalWrite(S0, bitRead(ch, 0));
+  digitalWrite(S1, bitRead(ch, 1));
+  digitalWrite(S2, bitRead(ch, 2));
+  digitalWrite(S3, bitRead(ch, 3));
+}
+
+void setup() {
+  pinMode(S0, OUTPUT);
+  pinMode(S1, OUTPUT);
+  pinMode(S2, OUTPUT);
+  pinMode(S3, OUTPUT);
+  pinMode(EN, OUTPUT);
+  digitalWrite(EN, LOW);
+  Serial.begin(9600);
+}
+
+void loop() {
+
+ 
+  setChannel(11);
+  delayMicroseconds(50);
+  r11 = analogRead(A1);
+
+ if (r11 >= 710 && !on11) {
+    noteOn(1, 60, 127);
+    on11 = true;
+    Serial.println("C11 NOTE ON");
+  }
+  if (r11 < 720 && on11) {
+    noteOff(1, 60, 0);
+    on11 = false;
+    Serial.println("C11 NOTE OFF");
+  }
+
+  setChannel(12);
+  delayMicroseconds(50);
+  r12 = analogRead(A1);
+
+  if (r12 > 950 && !on12) {
+    noteOn(2, 60, 127);
+    on12 = true;
+    Serial.println("C12 NOTE ON");
+  }
+  if (r12 <= 950 && on12) {
+    noteOff(2, 60, 0);
+    on12 = false;
+    Serial.println("C12 NOTE OFF");
+  }
+  setChannel(10);
+  delayMicroseconds(50);
+  r10 = analogRead(A1);
+
+  if (r10 > 1000 && !on10) {
+    noteOn(3, 60, 127);
+    on10 = true;
+    Serial.println("C10 NOTE ON");
+  }
+  if (r10 <= 900 && on10) {
+    noteOff(3, 60, 0);
+    on10 = false;
+    Serial.println("C10 NOTE OFF");
+  }
+
+  Serial.print("C10: ");
+  Serial.println(r10);
+
+  setChannel(9);
+  delayMicroseconds(50);
+  r9 = analogRead(A1);
+
+  if (r9 > 950 && !on9) {
+    noteOn(4, 60, 127);
+    on9 = true;
+    Serial.println("C9 NOTE ON");
+  }
+  if (r9 <= 950 && on9) {
+    noteOff(4, 60, 0);
+    on9 = false;
+    Serial.println("C9 NOTE OFF");
+  }
+  setChannel(15);
+  delayMicroseconds(50);
+  r15 = analogRead(A1);
+
+  if (r15 > 950 && !on15) {
+    noteOn(5, 60, 127);
+    on15 = true;
+    Serial.println("C15 NOTE ON");
+  }
+  if (r15 <= 950 && on15) {
+    noteOff(5, 60, 0);
+    on15 = false;
+    Serial.println("C15 NOTE OFF");
+  }
+
+  setChannel(6);
+  delayMicroseconds(50);
+  r6 = analogRead(A1);
+
+  if (r6 > 950 && !on6) {
+    noteOn(6, 60, 127);
+    on6 = true;
+    Serial.println("C6 NOTE ON");
+  }
+  if (r6 <= 950 && on6) {
+    noteOff(6, 60, 0);
+    on6 = false;
+    Serial.println("C6 NOTE OFF");
+  }
+
+  setChannel(8);
+  delayMicroseconds(50);
+  r8 = analogRead(A1);
+
+  if (r8 > 950 && !on8) {
+    noteOn(7, 60, 127);
+    on8 = true;
+    Serial.println("C8 NOTE ON");
+  }
+  if (r8 <= 950 && on8) {
+    noteOff(7, 60, 0);
+    on8 = false;
+    Serial.println("C8 NOTE OFF");
+  }
+
+  Serial.print("C8: ");
+  Serial.println(r8);
+
+  setChannel(4);
+  delayMicroseconds(50);
+  r4 = analogRead(A1);
+
+if (r4 > 850 && !on4) {
+    noteOn(8, 60, 127);
+    on4 = true;
+    Serial.println("C4 NOTE ON");
+  }
+  if (r4 <= 800 && on4) {
+    noteOff(8, 60, 0);
+    on4 = false;
+    Serial.println("C4 NOTE OFF");
+  }
+
+  Serial.print("C4: ");
+  Serial.println(r4);
+
+  setChannel(5);
+  delayMicroseconds(50);
+  r5 = analogRead(A1);
+
+  if (r5 >= 980 && !on5) {
+    noteOn(9, 60, 127);
+    on5 = true;
+    Serial.println("C5 NOTE ON");
+  }
+  if (r5 < 980 && on5) {
+    noteOff(9, 60, 0);
+    on5 = false;
+    Serial.println("C5 NOTE OFF");
+  }
+
+  Serial.print("C5: ");
+  Serial.println(r5);
+
+  setChannel(7);
+  delayMicroseconds(50);
+  r7 = analogRead(A1);
+
+  if (r7 > 850 && !on7) {
+    noteOn(10, 60, 127);
+    on7 = true;
+    Serial.println("C7 NOTE ON");
+  }
+  if (r7 <= 850 && on7) {
+    noteOff(10, 60, 0);
+    on7 = false;
+    Serial.println("C7 NOTE OFF");
+  }
+
+  setChannel(13);
+  delayMicroseconds(50);
+  r13 = analogRead(A1);
+
+  if (r13 >= 980 && !on13) {
+    noteOn(11, 60, 127);
+    on13 = true;
+    Serial.println("C13 NOTE ON");
+  }
+  if (r13 < 980 && on13) {
+    noteOff(11, 60, 0);
+    on13 = false;
+    Serial.println("C13 NOTE OFF");
+  }
+
+  Serial.print("C13: ");
+  Serial.println(r13);
+
+  setChannel(14);
+  delayMicroseconds(50);
+  r14 = analogRead(A1);
+
+if (r14 >= 1000 && !on14) {
+    noteOn(12, 60, 127);
+    on14 = true;
+    Serial.println("C14 NOTE ON");
+}
+
+if (r14 < 1015 && on14) {
+    noteOff(12, 60, 0);
+    on14 = false;
+    Serial.println("C5 NOTE OFF");
+}
+  Serial.print("C14: ");
+  Serial.println(r14);
+
+  delay(20);
+}

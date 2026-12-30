@@ -1,0 +1,36 @@
+#include <MIDIUSB.h>
+
+int pot[5];           
+byte midiValue[5];    
+
+
+void controlChange(byte channel, byte control, byte value) {
+  midiEventPacket_t event = {0x0B, 0xB0 | channel, control, value};
+  MidiUSB.sendMIDI(event);
+  MidiUSB.flush();
+}
+
+void setup() {
+  Serial.begin(9600);
+}
+
+void loop() {
+
+  for (int i = 0; i < 5; i++) {
+    pot[i] = analogRead(A0 + i);
+  }
+  midiValue[0] = map(pot[0], 0, 1023, 0, 127);
+  midiValue[1] = map(pot[1], 0, 1023, 0, 127);
+  midiValue[2] = map(pot[2], 0, 1023, 0, 127);
+  midiValue[3] = map(pot[3], 0, 1023, 0, 127);
+  midiValue[4] = map(pot[4], 0, 1023, 0, 127);
+  for (int i = 0; i < 5; i++) {
+    controlChange(i, 16, midiValue[i]);
+    Serial.print("A"); Serial.print(i);
+    Serial.print(": "); Serial.print(pot[i]);
+    Serial.print(" -> MIDI CC16 Ch"); Serial.print(i+1);
+    Serial.println(": "); Serial.println(midiValue[i]);
+  }
+
+  delay(10);
+}
